@@ -1,9 +1,11 @@
 package wordT;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
@@ -56,7 +58,7 @@ public class WordController {
 			try {
 				
 				System.out.println("==== 단어장 메뉴 ===");
-				System.out.println("1. 단어 등록 | 2. 단어 검색 | 3. 단어수정 | 4. 전체단어출력 | 5. 단어삭제 | 6. 종료");
+				System.out.println("1. 단어 등록 | 2. 단어 검색 | 3. 단어수정 | 4. 전체단어출력 | 5. 단어삭제 | 6.파일로 내보내기 | 7. 종료");
 				int menu = scan.nextInt();
 				
 				switch(menu) {
@@ -65,7 +67,9 @@ public class WordController {
 				case 3 : modifyWord();break;
 				case 4 : printWord();break;
 				case 5 : removeWord();break;
-				case 6 : System.out.println("종료");return;
+//				case 6 : save();break;
+				case 6 : printBook();break;
+				case 7 : System.out.println("종료");return;
 				default : System.out.println("메뉴에 없습니다.");break;
 				}
 			} catch (InputMismatchException e) {
@@ -81,6 +85,57 @@ public class WordController {
 		}
 	}
 	
+	public void save() {
+		// TODO Auto-generated method stub
+		try {
+//			FileWriter fw = new FileWriter("wordBook.txt",true);
+			BufferedWriter bw = new BufferedWriter(new FileWriter("wordBook.txt",true));
+			
+			for(Word w : wordBook) {
+				String word = w.getWord();
+				List<String> mean = w.getMean();
+//				String means="";
+//				int count=0;
+//				for(String s : mean) {					
+//					means += (count==0?"":"::")+s;
+//					count++;
+//				}
+				String means = String.join("::",mean);
+//				fw.write(word+","+means+"\n");
+				bw.write(word+"#"+means+"\n");
+			}
+//			fw.close();
+			bw.close();
+			
+			
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public void printBook() throws IOException {
+		
+		// 파일로 출력
+		// StringBuffer 객체 사용 => 추가 기능 append()
+		// String 확장버전
+		// StringBuffer => String 객체로 변환하여 저장
+		
+		BufferedWriter bw = new BufferedWriter(new FileWriter("word.txt"));
+		
+		StringBuffer sb = new StringBuffer();
+		sb.append("-- 단어장--\n");
+		
+		for(Word w : wordBook) {
+			sb.append(w.toString());
+			sb.append("\n");
+		}
+		bw.write(sb.toString());
+		System.out.println("파일 입력 완료");
+		bw.close();  // 잘 닫아줘야 stream 에 영향 안 줌
+	}
+	
+
 	public List<String> returnList(String str,String sep){
 		String[] arrMean = str.split(sep);
 		List<String> listMean = new ArrayList<>();

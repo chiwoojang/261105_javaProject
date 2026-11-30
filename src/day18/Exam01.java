@@ -29,11 +29,11 @@ public class Exam01 {
 		
 		List<Customer> customerList = new ArrayList<>();
 		
-		customerList.add(new Customer("신형만",40,100));
-		customerList.add(new Customer("봉미선",35,100));
-		customerList.add(new Customer("짱구",5,80));
-		customerList.add(new Customer("짱아",3,80));
-		customerList.add(new Customer("힌둥이",8,80));
+		customerList.add(new Customer("신형만",40));
+		customerList.add(new Customer("봉미선",35));
+		customerList.add(new Customer("짱구",5));
+		customerList.add(new Customer("짱아",3));
+		customerList.add(new Customer("힌둥이",8));
 		
 		customerList.stream()
 			.filter(n -> n.getAge() >=15)
@@ -57,12 +57,27 @@ public class Exam01 {
 							.mapToInt(n -> n.getCost())
 							.sum();
 		System.out.println("총 여행경비 : " + sum + "만원");
+		
+		customerList.stream().sorted().forEach(System.out::println);
+		
+		customerList.stream()
+		.filter(n->n.getAge()>=20)
+		.sorted(new Comparator<Customer>() {
+
+			@Override
+			public int compare(Customer o1, Customer o2) {
+				// TODO Auto-generated method stub
+				return o1.getAge()-o2.getAge();
+			}
+			
+		}).forEach(System.out::println);
 
 	}
 
 }
 
-class Customer{
+class Customer implements Comparable<Customer> {
+	
 	private String name;
 	private int age;
 	private int cost;
@@ -108,6 +123,11 @@ class Customer{
 	@Override
 	public String toString() {
 		return "Customer [name=" + name + ", age=" + age + ", cost=" + cost + "]";
+	}
+	@Override
+	public int compareTo(Customer o) {
+		// TODO Auto-generated method stub
+		return this.name.compareTo(o.getName());
 	}
 	
 	
