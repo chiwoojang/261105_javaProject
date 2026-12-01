@@ -1,5 +1,7 @@
 package bank;
 
+import java.util.Objects;
+
 public class Customer {
 	
 	// 계좌주 + 계좌번호 -> 고유 Key
@@ -35,6 +37,13 @@ public class Customer {
 		this.name = name;
 		this.account = account;
 	}
+	
+	
+	public Customer(Bank bank, String account) {
+		super();
+		this.bank = bank;
+		this.account = account;
+	}
 
 	public Customer() {
 		super();
@@ -48,20 +57,28 @@ public class Customer {
 	
 	// 내가 내 계좌에 입금
 	public void putMoney(long money) {
-		
+		balance += money;
 	}
 	// 내가 내 계좌에서 출금
 	public void drawMoney(long money) {
-		
+		if(money > balance) {
+			System.out.println("인출금액이 잔고보다 클 수 없습니다.");
+			return;
+		}
+		balance -= money;
 	}
 	// 내가 타 계좌에 송금
-	public void sendMoney(Customer customer,long money) {
-		
+	public void sendMoney(long money) {
+		if(money > balance) {
+			System.out.println("송금금액이 잔고보다 클 수 없습니다.");
+			return;
+		}
+		balance -= money;		
 	}
 	
 	// 타 계좌에서 내 계좌로 입금
-	public void receiveMoney(Customer customer,long money) {
-		
+	public void receiveMoney(long money) {
+		balance += money;
 	}
 	
 	
@@ -94,6 +111,23 @@ public class Customer {
 	@Override
 	public String toString() {
 		return "Customer [bank=" + bank + ", name=" + name + ", account=" + account + ", balance=" + balance + "]";
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(account, bank);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Customer other = (Customer) obj;
+		return Objects.equals(account, other.account) && bank == other.bank;
 	}
 	
 	
