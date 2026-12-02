@@ -43,7 +43,7 @@ public class HtsController {
 			try {
 				// 메인 메뉴 구성부		
 				System.out.println("--------------- HTS 메인메뉴 -------------------");
-				System.out.println("1. 주식정보 | 2. 주식주문(미개발) | 3. 자산관리 | 4. 끝내기");
+				System.out.println("1. 주식정보 | 2. 주식주문 | 3. 자산관리 | 4. 끝내기");
 				System.out.println("---------------------------------------------");
 				
 				// 메뉴받고

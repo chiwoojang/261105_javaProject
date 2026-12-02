@@ -24,6 +24,7 @@ public class Customer {
 	private String nickName;
 	private String accountNumber;
 	private int deposit;
+	private List<Position> positionList;
 	
 	// 생성자
 	public Customer() {
@@ -150,10 +151,10 @@ public class Customer {
 	}
 	
 	
-	public String getBankName() {
+	public String getSecurityName() {
 		return securityName;
 	}
-	public void setBankName(String bankName) {
+	public void setSecurityName(String bankName) {
 		this.securityName = bankName;
 	}
 	public String getName() {
@@ -174,12 +175,47 @@ public class Customer {
 	public void setBalance(int balance) {
 		this.deposit = balance;
 	}
+
+
+	public String getCustomerId() {
+		return customerId;
+	}
+	public void setCustomerId(String customerId) {
+		this.customerId = customerId;
+	}
+	public String getCustomerPwd() {
+		return CustomerPwd;
+	}
+	public void setCustomerPwd(String customerPwd) {
+		CustomerPwd = customerPwd;
+	}
+	public String getNickName() {
+		return nickName;
+	}
+	public void setNickName(String nickName) {
+		this.nickName = nickName;
+	}
+	public int getDeposit() {
+		return deposit;
+	}
+	public void setDeposit(int deposit) {
+		this.deposit = deposit;
+	}
+	public List<Position> getPositionList() {
+		return positionList;
+	}
+	public void setPositionList(List<Position> positionList) {
+		this.positionList = positionList;
+	}
+	
+	
+	
 	@Override
 	public String toString() {
-		return "[bankName=" + securityName + ", name=" + name + ", accountNumber=" + accountNumber + ", balance="
-				+ deposit + "]";
+		return "Customer [securityName=" + securityName + ", customerId=" + customerId + ", CustomerPwd=" + CustomerPwd
+				+ ", name=" + name + ", nickName=" + nickName + ", accountNumber=" + accountNumber + ", deposit="
+				+ deposit + ", positionList=" + positionList + "]";
 	}
-
 	@Override
 	public int hashCode() {
 		return Objects.hash(accountNumber);

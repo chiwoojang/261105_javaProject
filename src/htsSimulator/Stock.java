@@ -53,6 +53,11 @@ public class Stock {
 		System.out.println("토론출력");
 	}
 	
+	public void printStockInfoSimple() {
+		System.out.println("종목명 : " + stockName+ "(" + stockCode+") 현재가 : "+ stockPrice.getClose() + " 원 ("
+				+ stockPrice.updownPrice() + "원)");
+	}	
+	
 	//시가총액 리턴하기 (천원단위)
 	public int marketCap() {
 		return (int)((stockPrice.getClose())*issuedNum*0.001);
@@ -146,6 +151,8 @@ public class Stock {
 		Stock other = (Stock) obj;
 		return Objects.equals(stockCode, other.stockCode);
 	}
+
+
 
 
 }
