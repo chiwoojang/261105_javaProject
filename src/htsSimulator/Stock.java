@@ -43,7 +43,7 @@ public class Stock {
 		System.out.println("종목명 : " + stockName + "(" + stockCode+")");
 		System.out.println("전일종가 : " + stockPrice.getYtClose() + " 원");
 		System.out.println("현재가 : " + stockPrice.getClose() + " 원 ( " + stockPrice.updownPrice() + "원)");
-		System.out.println("등락율 : " + (stockPrice.updownRate()*100)+" %");
+		System.out.printf("등락율 : %4.2f %% \n",(stockPrice.updownRate()*100));
 		System.out.println("시가총액 : " + marketCap() +" 천원");
 		System.out.println("테마 : " + themeCodes);
 //		for(String tCode : themeCodes) {
