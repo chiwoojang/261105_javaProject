@@ -5,7 +5,7 @@ import java.util.List;
 public class PriceGenerator extends Thread {
 	
 	private StockList stocklist = new StockList();
-	private Stock stock;
+//	private Stock stock;
 	private boolean isStop=false;
 	
 	public boolean getIsStop() {

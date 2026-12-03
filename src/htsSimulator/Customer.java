@@ -24,7 +24,7 @@ public class Customer {
 	private String nickName;
 	private String accountNumber;
 	private int deposit;
-	private List<Position> positionList;
+	private List<Position> positionList = new ArrayList<>();
 	
 	// 생성자
 	public Customer() {

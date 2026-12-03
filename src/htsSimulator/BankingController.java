@@ -1,6 +1,6 @@
 package htsSimulator;
 
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -82,7 +82,7 @@ public class BankingController {
 			System.out.println("증권사 선택 오류!!");
 			return null;
 		}
-		String bank = num==1?"키움증권":"미래에셋증권";
+//		String bank = num==1?"키움증권":"미래에셋증권";
 		System.out.println("계좌번호 > ");
 		String account = scan.next();
 		

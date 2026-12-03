@@ -2,7 +2,7 @@ package htsSimulator;
 
 import java.util.Scanner;
 
-import bankT.Bank;
+//import bankT.Bank;
 
 public class MyAssetController {
 	
